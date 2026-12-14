@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <package android:name="com.spotify.music" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_kawwa_spot"
+        android:label="kawwaSpot"
+        android:roundIcon="@drawable/ic_kawwa_spot"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KawwaSpot">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".SpotifyNotificationListener"
+            android:exported="true"
+            android:label="kawwaSpot Spotify Listener"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".SpotifyWidgetProvider"
+            android:exported="true"
+            android:label="kawwaSpot 4×2 (Spotify)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.kawwa.spotifywgt.ACTION_CONTROL" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/spotify_widget_info" />
+        </receiver>
+    </application>
+</manifest>
